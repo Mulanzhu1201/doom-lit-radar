@@ -44,6 +44,9 @@ h2{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.45}
 .card h2 a:hover{color:var(--gold2)}
 .en{color:var(--sub);font-size:12.5px;margin:2px 0 9px}
 .take{color:#d6e0ec;margin:0 0 10px}
+.highlights{margin:0 0 10px;padding-left:20px;color:#dbe4ef}
+.highlights li{margin:5px 0}
+.hl-title{color:var(--gold2);font-size:13px;margin:0 0 6px;font-weight:600}
 .meta{color:var(--sub);font-size:12px;margin-bottom:11px}
 .acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .tags{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
@@ -145,9 +148,10 @@ function card(p,mode){
       ${p.has_pmc?'<span class="badge oa">PMC 全文</span>':''}
       <span class="badge">${esc(p.date||'')}</span>
     </div>
-    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
+    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title_zh||p.title)}</a></h2>
+    <div class="en">${esc(p.title_zh?p.title:'')}</div>
     <div class="en">${esc(p.journal)}${p.doi?' · DOI: '+esc(p.doi):''}</div>
-    <p class="take">${esc(p.takeaway)}</p>
+    ${(p.highlights&&p.highlights.length)?`<div class="hl-title">中文亮点</div><ul class="highlights">${p.highlights.map(h=>'<li>'+esc(h)+'</li>').join('')}</ul>`:`<p class="take">${esc(p.takeaway||'')}</p>`}
     <div class="meta">${esc((p.authors||'').slice(0,110))}</div>
     <div class="acts">
       ${mode==='saved'?`<span class="star ${STATE.stars.includes(p.id)?'on':''}" onclick="star('${p.id}')" title="标为重点">★</span>`:''}
@@ -167,7 +171,7 @@ function filtered(){
   return ISSUE.papers.filter(p=>{
     if(th&&p.theme!==th)return false;
     if(tier&&p.tier!==tier)return false;
-    if(q&&! [p.title,p.journal,p.takeaway,p.tags.join(' '),p.abstract,p.doi].join(' ').toLowerCase().includes(q))return false;
+    if(q&&! [p.title,p.title_zh,p.journal,p.takeaway,(p.highlights||[]).join(' '),p.tags.join(' '),p.abstract,p.doi].join(' ').toLowerCase().includes(q))return false;
     return true;
   });
 }
