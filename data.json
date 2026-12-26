@@ -1,6 +1,7 @@
 {
-  "issue_no": "001",
+  "issue_no": "002",
   "generated": "2026-12-26",
+  "policy": "仅收录原始研究，不收录综述；每篇附中文标题与中文亮点",
   "keywords": [
     "vasculature on chip",
     "动脉粥样硬化",
@@ -14,52 +15,66 @@
       "id": "P01",
       "tier": "deep",
       "theme": "器官芯片与心血管疾病",
-      "title": "Heart-on-a-chip and vasculature-on-a-chip platforms as models of cardiovascular disease.",
-      "date": "2026-02-11",
-      "journal": "Nature reviews. Cardiology",
-      "authors": "Khosravi R, Radisic M.",
-      "doi": "10.1038/s41569-026-01255-1",
-      "pmid": "41673471",
-      "pmcid": null,
-      "url": "https://doi.org/10.1038/s41569-026-01255-1",
+      "title": "Vascularized and Perfusable Human Heart-on-a-Chip Model Recapitulates Aspects of Myocardial Ischemia and Enables Analysis of Nanomedicine Delivery.",
+      "title_zh": "带可灌流血管的人源心脏芯片复现心肌缺血并支持纳米药物递送分析",
+      "date": "2025-07-26",
+      "journal": "Advanced materials (Deerfield Beach, Fla.)",
+      "authors": "Kim J, Zhang X, Wang R, Najer A, Lau QY, Cammack-Najera A, Kim JA, Kang YK, Xie R, Kim H, Xie K, Lim H, Park TE, Joo J, Stevens MM.",
+      "doi": "10.1002/adma.202418909",
+      "pmid": "40714761",
+      "pmcid": "PMC12531757",
+      "url": "https://doi.org/10.1002/adma.202418909",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "心血管领域权威综述，把心脏芯片与血管芯片的构建逻辑、病理建模和药物评价放在同一框架下，适合当这一整个方向的地图。",
-      "tags": [
-        "综述",
-        "心脏芯片",
-        "血管芯片",
-        "心血管"
+      "takeaway": "3D 心肌缺血芯片把可灌流血管与心肌直接贴合，用血管收缩剂复现缺血表型，并验证心脏靶向纳米脂质体的筛选能力。",
+      "highlights": [
+        "把可灌流血管网直接与 3D 人源心肌区域贴合，构建心肌缺血-on-a-chip，避开动物模型与人心脏的结构功能差异。",
+        "灌流血管紧张素 II 与去氧肾上腺素后，出现起搏心律失常、成纤维细胞激活和血管损伤等缺血典型表型。",
+        "以偶联心脏归巢肽的 Alamandine 脂质体做概念验证，证明平台可用于心脏靶向纳米药物的评价。"
       ],
-      "abstract": "Organ-on-a-chip platforms have revolutionized the modelling of cardiovascular pathophysiology, enabling researchers to elucidate underlying mechanisms and drug responses for a variety of inherited and acquired diseases. This emerging technology can overcome the limitations of traditional in vitro culture systems and animal models such as poor biological relevance and species-specific differences. Heart-on-a-chip and vasculature-on-a-chip models consist of 3D structures incorporating relevant cell populations (often derived from pluripotent stem cell sources) with precisely controlled electromechanical conditions and biochemical stimuli to form functional biomimetic microenvironments. These tunable platforms hold great promise in establishing patient-specific disease models and accelerating drug discovery and development, an important step in the direction of personalized cardiovascular medicine. In this Review, we highlight organ-on-a-chip models that have successfully mimicked cardiovascular disease phenotypes and contributed to the development of novel therapeutics, and summarize the technical and biological barriers to the widespread utilization of this technology."
+      "tags": [
+        "心脏芯片",
+        "血管化",
+        "心肌缺血",
+        "纳米药物"
+      ],
+      "abstract": "Cardiovascular diseases (CVDs) are the leading cause of death worldwide. However, the pathophysiological mechanisms of CVDs are not yet fully understood, and animal models do not accurately replicate human heart function. Heart-on-a-chip technologies with increasing complexity are being developed to mimic aspects of native human cardiac physiology for mechanistic studies and as screening platforms for drugs and nanomedicines. Here, a 3D human myocardial ischemia-on-a-chip platform incorporating perfusable vasculature in direct contact with myocardial regions is designed. Infusing a vasoconstrictor cocktail, including angiotensin II and phenylephrine, into this heart-on-a-chip model leads to increased arrhythmias in cardiomyocyte pacing, fibroblast activation, and damage to blood vessels, all of which are hallmarks of ischemic heart injury. To verify the potential of this platform for drug and nanocarrier screening, a proof-of-concept study is conducted with cardiac homing peptide-conjugated liposomes containing Alamandine. This nanomedicine formulation enhances targeting to the ischemia model, alleviates myocardial ischemia-related characteristics, and improves cardiomyocyte beatin"
     },
     {
       "id": "P02",
       "tier": "brief",
       "theme": "动脉粥样硬化与血管壁芯片",
-      "title": "Microfluidics Lab-on-a-Chip Approaches to Decipher Atherosclerosis Pathogenesis.",
-      "date": "2026-11-09",
-      "journal": "Small (Weinheim an der Bergstrasse, Germany)",
-      "authors": "Akther F, Ta HT.",
-      "doi": "10.1002/smll.202512063",
-      "pmid": "43004716",
-      "pmcid": "PMC13888536",
-      "url": "https://doi.org/10.1002/smll.202512063",
+      "title": "Microfluidic Perfusable Pathological Vasculature for Atherosclerosis Drug Screening.",
+      "title_zh": "可灌流的动脉粥样硬化病理血管芯片用于药物筛选",
+      "date": "2025-09-19",
+      "journal": "Research (Washington, D.C.)",
+      "authors": "Liu J, Zhu M, Bai N, Huang N, Zhang W, Yang Z, Wang Y.",
+      "doi": "10.34133/research.0902",
+      "pmid": "40979559",
+      "pmcid": "PMC12446761",
+      "url": "https://doi.org/10.34133/research.0902",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "系统梳理微流控芯片如何重建动脉粥样硬化的力学—生化耦合微环境，覆盖内皮功能障碍、炎症信号与血管重塑。",
-      "tags": [
-        "综述",
-        "动脉粥样硬化",
-        "微流控"
+      "takeaway": "3D 可灌流斑块血管芯片叠加炎症与高脂刺激，药物响应比静态模型更接近体内。",
+      "highlights": [
+        "3D-PAVoC 把内皮细胞与平滑肌细胞建在带流动的动脉构造里，叠加 TNF-α、IL-1β 与氧化型低密度脂蛋白，重建易斑块微环境。",
+        "观察到流动依赖的内皮增殖与存活增强，证实血流动力学在病理建模中不可省略。",
+        "以雷帕霉素为模型药，比静态芯片和二维培养呈现更明显的病理与更高的 IC50，更贴近体内药效。"
       ],
-      "abstract": "Atherosclerosis is a complex, multifactorial disease driven by intricate cellular and molecular interactions within the vascular microenvironment. While conventional experimental models have provided important insights into disease progression, they often fail to recapitulate the coupled mechanical and biochemical stimuli that govern vascular pathology in vivo. Lab-on-a-chip technologies offer a powerful platform for reconstructing key cellular and tissue-level features of atherosclerosis within controlled microscale environments, enabling the study of processes such as endothelial dysfunction, inflammatory signaling, cell-matrix interactions, and vascular remodeling. The integration of microfluidics further enhances these models by enabling precise control of flow-derived mechanical cues, including shear stress, vascular geometry, and pulsatile pressure. This review highlights recent advances in microfluidic lab-on-a-chip models for atherosclerosis research, with a focus on their ability to replicate human-relevant pathophysiological conditions. We discuss pioneering studies that have employed these paltforms to investigate endothelial barrier dysfunction, monocyte recruitment, fo"
+      "tags": [
+        "动脉粥样硬化",
+        "血管芯片",
+        "药物筛选",
+        "灌流"
+      ],
+      "abstract": "Current in vitro atherosclerosis (AS) models struggle to stimulate blood flow, limiting their ability to replicate endothelial injury and drug transport in AS development. To address this, we developed a 3-dimensional perfusable atherosclerotic vessel-on-a-chip (3D-PAVoC) platform that mimics vascular structure, blood circulating, and disease microenvironment. The system integrates endothelial cells and smooth muscle cells within a flow-enabled arterial construct, exposed to inflammatory (tumor necrosis factor-α and interleukin-1β) and hyperlipidemic stimuli (oxidized low-density lipoprotein) to recreate AS-prone conditions. Flow-dependent endothelial responses including enhanced cell growth and survival were observed, confirming the importance of hemodynamics in disease modeling. Then, rapamycin (RAP) was used as a model drug to evaluate therapeutic effects in the 3D-PAVoC. Compared to static vessel-on-a-chip models and conventional 2-dimensional cultures, 3D-PAVoC exhibited more pronounced AS pathology and higher RAP half-maximal inhibitory concentration, better reflecting in vivo conditions. The effective RAP dose identified in vitro was validated in apolipoprotein E knockout (A"
     },
     {
       "id": "P03",
       "tier": "brief",
       "theme": "动脉粥样硬化与血管壁芯片",
       "title": "A Four-Channel Microfluidic Vascular-Wall Chip for Modeling Early Atherosclerosis-Related Endothelial Dysfunction and Evaluating Combined Anti-Inflammatory Treatment.",
+      "title_zh": "四通道微流控血管壁芯片建模早期动脉粥样硬化内皮功能障碍并评价联合抗炎治疗",
       "date": "2026-06-18",
       "journal": "Micromachines",
       "authors": "Wu X, Xu Y, Zhao X, Mi X.",
@@ -69,10 +84,16 @@
       "url": "https://doi.org/10.3390/mi17060734",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "四通道血管壁芯片复现「内皮—细胞外基质—平滑肌」分层结构与灌注，用于早期斑块内皮功能障碍及联合抗炎药评价。",
+      "takeaway": "四通道重建内皮—基质—平滑肌分层，用炎症因子诱导早期内皮损伤并测试联合抗炎方案。",
+      "highlights": [
+        "可灌流内皮通道 + 胶原 I 水凝胶包埋人主动脉平滑肌 + 无细胞基质区 + 培养液通道，四通道还原血管壁空间分层。",
+        "HUVEC 在生理条件下形成 ZO-1 阳性屏障；TNF-α 与 IL-1β（各 10 ng/mL）刺激后 IL-6 升高、THP-1 来源 M0 巨噬细胞募集增加。",
+        "可在同一器件上直接评估联合抗炎处理对早期内皮炎症的抑制效果。"
+      ],
       "tags": [
         "动脉粥样硬化",
         "血管壁芯片",
+        "内皮炎症",
         "抗炎"
       ],
       "abstract": "Atherosclerosis begins with endothelial dysfunction, inflammatory activation, and immune-cell recruitment within a spatially organized vascular wall. Conventional static cultures and Transwell systems are advantageous for isolated readouts, but they fail to effectively recapitulate multicellular compartmentalization, extracellular matrix support, and dynamic perfusion within a singular platform. Here, we present a four-channel microfluidic vascular-wall chip designed to reconstitute an endothelial cell-extracellular matrix-smooth muscle cell arrangement and to model early atherosclerosis-related inflammatory endothelial dysfunction. The device comprises a perfusable endothelial channel, a collagen I hydrogel region embedded with human aortic smooth muscle cells, a cell-free matrix region, and a culture-medium supply channel. Under physiological conditions, HUVECs formed a ZO-1-positive endothelial barrier and maintained high cellular viability. Stimulation with TNF-α and IL-1β (10 ng/mL each) elevated IL-6 secretion, promoted the recruitment of THP-1-derived M0-like macrophages, disrupted ZO-1 continuity, and increased FITC-dextran permeability without causing extensive cell death."
@@ -82,6 +103,7 @@
       "tier": "brief",
       "theme": "动脉粥样硬化与血管壁芯片",
       "title": "A Patient-Specific Human Saphenous Vein-on-a-Chip Recapitulates Neointimal Hyperplasia and Vascular Remodeling.",
+      "title_zh": "患者特异性人源大隐静脉芯片复现内膜增生与血管重构",
       "date": "2026-12-04",
       "journal": "ACS biomaterials science & engineering",
       "authors": "Niu H, Fabyan WB, Kamada K, Kim KJ, Zhang F, Stevens KR, Kikuchi S, Azuma N, Tang GL.",
@@ -91,11 +113,17 @@
       "url": "https://doi.org/10.1021/acsbiomaterials.6c01865",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "把患者来源大隐静脉与 3D 打印灌注系统结合，14 天内在体外复现静脉移植物的内膜增生与血管重构。",
+      "takeaway": "患者静脉与 3D 打印灌流结合，14 天体外复现静脉移植物内膜增生，并保留供体差异。",
+      "highlights": [
+        "把患者来源大隐静脉接入 3D 打印灌流系统，建立人源静脉移植物体外重构模型，弥补动物模型失真。",
+        "灌流 14 天出现内膜增生特征：内膜/中膜比显著升高、蛋白聚糖沉积增加。",
+        "保留不同供体静脉的异质性，空间转录组描绘了血管壁分层、时间依赖的重构程序，并与蛋白聚糖变化相互印证。"
+      ],
       "tags": [
         "患者特异",
         "静脉移植",
-        "内膜增生"
+        "内膜增生",
+        "空间转录组"
       ],
       "abstract": "Cardiovascular diseases remain the leading causes of morbidity and mortality worldwide, yet vein graft bypass durability is undermined by graft failure. Approximately 20-30% of grafts fail within two years due to neointimal hyperplasia, and treatment options remain scarce. A lack of human-relevant models of neointimal hyperplasia has resulted in reliance on animal models, which poorly recapitulate human vascular physiology and pathology. Here, we introduce a vessel-on-a-chip model, which combines patient-derived human saphenous veins with a 3D-printed perfusion system to recapitulate vein graft remodeling ex vivo. Within 14 days, perfused vein models exhibited features of neointimal hyperplasia, evidenced by significantly increased intima-to-media ratios and proteoglycan deposition. Notably, the model preserved patient-specific heterogeneity, revealing distinct trajectories of pathological remodeling across donor veins. Spatial transcriptomics mapped coordinated, time- and layer-specific remodeling programs across the vein wall and corroborated key proteoglycan changes at the transcriptional level. Comparison with failed clinical revision grafts confirmed that the model reproduces "
     },
@@ -104,6 +132,7 @@
       "tier": "brief",
       "theme": "血管组织 dECM",
       "title": "Engineering a Matrix-Preserving Vascular dECM Platform with Tunable Stiffness for  In Vitro  Vascular Remodeling",
+      "title_zh": "保留基质成分、刚度可调的血管 dECM 平台用于体外血管重构研究",
       "date": "2026-05-13",
       "journal": "PPR",
       "authors": "Heo Y, Drewes R, Lee S, Bae Y, Heo SC.",
@@ -113,7 +142,12 @@
       "url": "https://doi.org/10.64898/2026.05.09.724001",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "保留天然血管基质成分的 dECM/MeHA 复合支架，刚度可调，专门用来研究动脉硬化和 VSMC 表型转换（预印本）。",
+      "takeaway": "dECM/MeHA 静电纺丝支架覆盖健康与硬化动脉刚度区间，拆解基质与力学对 VSMC 的影响（预印本）。",
+      "highlights": [
+        "dECM 与甲基丙烯酸化透明质酸（MeHA）复合，蛋白质组学证实脱细胞后仍保留胶原、糖蛋白等关键血管基质组成分。",
+        "静电纺丝支架维持取向纤维结构，刚度覆盖健康动脉到病理性硬化动脉的范围，可单独调控硬度变量。",
+        "针对动脉硬化与血管平滑肌细胞表型转换的力学—基质耦合问题；预印本，尚未同行评议。"
+      ],
       "tags": [
         "dECM",
         "血管基质",
@@ -127,6 +161,7 @@
       "tier": "brief",
       "theme": "血管组织 dECM",
       "title": "Biocompatibility evaluation of a dECM-enriched alginate-gelatin bioink-derived hydrogel for vascular tissue engineering.",
+      "title_zh": "富含 dECM 的藻酸盐—明胶生物墨水水凝胶用于血管组织工程的生物相容性评价",
       "date": "2026-11-17",
       "journal": "International journal of biological macromolecules",
       "authors": "Potere F, Del Carmen A, Chao CL, Mantero S, Boschetti F, Jiang B.",
@@ -136,11 +171,17 @@
       "url": "https://doi.org/10.1016/j.ijbiomac.2026.155348",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "猪主动脉来源 dECM 加入藻酸盐—明胶生物墨水，评估 HUVEC/HASMC 反应、凝血与短期体内相容性，面向血管组织工程。",
+      "takeaway": "猪主动脉 dECM 加入生物墨水后 HUVEC 代谢活性提高 2–4 倍，凝血动力学不受明显影响。",
+      "highlights": [
+        "以猪主动脉来源 dECM 制备藻酸盐—明胶生物墨水水凝胶，对照无 dECM 配方，完成体外细胞与大鼠短期皮下植入评价。",
+        "HUVEC 在含 dECM 配方上代谢活性约为对照的 2–4 倍，而 HASMC 代谢活性整体略低。",
+        "全血凝血动力学两组无显著差异，为血管生物打印配方的血液相容性提供实测依据。"
+      ],
       "tags": [
         "dECM",
         "生物墨水",
-        "血管组织工程"
+        "血管组织工程",
+        "生物相容性"
       ],
       "abstract": "Decellularized extracellular matrix (dECM)-based biomaterials have gained increasing attention in vascular tissue engineering due to their bioactivity and tissue-specific composition. In this study, we evaluated the in vitro cellular response and short-term in vivo biocompatibility of a dECM-enriched alginate-gelatin bioink-derived hydrogel previously developed for bioprinting applications. Hydrogel constructs containing porcine aorta-derived dECM or without dECM (control) were assessed using human umbilical vein endothelial cells (HUVECs), human aortic smooth muscle cells (HASMCs), a whole-blood clotting assay, and subcutaneous implantation in rats. HUVECs cultured on the dECM-containing hydrogel showed approximately two- to four-fold higher metabolic activity than those cultured on the control formulation, with a significant formulation × time interaction, whereas HASMCs showed an overall lower metabolic activity in the dECM-containing formulation without a significant formulation × time interaction. Whole-blood clotting kinetics did not significantly differ between formulations in this preliminary assay. Following subcutaneous implantation, both formulations exhibited an early p"
     },
@@ -148,28 +189,35 @@
       "id": "P07",
       "tier": "appendix",
       "theme": "血管芯片方法学",
-      "title": "Minimal essentials for humanized vessel-on-a-chip model for vascular research.",
-      "date": "2026-10-19",
-      "journal": "Life sciences",
-      "authors": "Romero-Picó A, Vázquez-Vázquez L, Rodríguez-Suárez D, Rodríguez-Moar S, Rodiño-Janeiro BK, Bao-Varela C, Eiras S, González-Juanatey JR, Agra-Bermejo RM, Álvarez E.",
-      "doi": "10.1016/j.lfs.2026.124745",
-      "pmid": "42896703",
-      "pmcid": null,
-      "url": "https://doi.org/10.1016/j.lfs.2026.124745",
+      "title": "Automating Vascular Biology: An End-to-End Automated Workflow for High-Throughput Blood Vessel-on-a-Chip Production and Multi-Site Validation.",
+      "title_zh": "自动化高通量血管芯片生产与多站点验证的工作流",
+      "date": "2026-01-08",
+      "journal": "Advanced healthcare materials",
+      "authors": "Lin DSY, Mohammad Hashemi H, Asadi Jozani K, Chakravarty A, Kouthouridis S, Bonanno J, Anvari N, Rajasekar S, Zhang F, Cheng RY, Singh NK, Medina LM, Durante M, He Y, Zhang B.",
+      "doi": "10.1002/adhm.202504933",
+      "pmid": "41508397",
+      "pmcid": "PMC13015779",
+      "url": "https://doi.org/10.1002/adhm.202504933",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "用脐带来源 HUVEC 与 VSMC 共培养的最小化人源血管芯片方案，重点在促弹性蛋白与基质合成。",
-      "tags": [
-        "血管芯片",
-        "共培养"
+      "takeaway": "384 孔 open-top 平台单次产出 100+ 条可灌流血管，兼容自动化液体处理与高通量读数。",
+      "highlights": [
+        "自建 AngioPlate384 平台，兼容机械臂与板读仪，一次生成 100 余条包埋于水凝胶、兼具管腔流与间质流的可灌流血管。",
+        "成纤维细胞与周细胞共培养显著增强血管屏障功能，并改变化疗药与炎症应激下的响应。"
       ],
-      "abstract": "AimsDuring the last decade, in vitro 3D models based on organ-on-a-chip technology have been developed, representing a biotechnology research advance towards more physiologically relevant models that aim to provide more predictable and less costly preclinical models. We aimed to develop a vessel-on-a-chip using a biocompatible microfluidic device co-cultured with human umbilical vein endothelial cells (HUVEC) and vascular smooth muscle cells (VSMC).Materials and methodsVSMC and HUVEC were isolated from umbilical cords and co-cultured in a polydimethylsiloxane (PDMS) chip using specific growth media and tropoelastin-enriched media to favour extracellular matrix (ECM) synthesis, which was measured by gene expression (quantitative polymerase chain reaction) and deposition (immunofluorescence), to establish an organized structure. Then, using a microfluidic pump system, the functional relevance of the model was evaluated by fluidic and permeability studies after a 9-day- cell growth period.Key findingsOur vessel-on-a-chip model showed a bilayer structure, cell specific morphology and biomarkers phenotypes, and cell integrity. Gene and protein expression demonstrated the presence of ECM"
+      "tags": [
+        "高通量",
+        "自动化",
+        "血管芯片"
+      ],
+      "abstract": "There is a growing demand for automated organ-on-a-chip platforms that are compatible with off-the-shelf robotic liquid-handling systems and plate readers to improve reproducibility and scalable analysis. In this work, we present an end-to-end automated method for fabricating tubular blood vessel models at scale using a custom 384-well open-top platform (AngioPlate384), designed to support integration with liquid-handling systems and large-scale analysis. Our approach enables the generation of over 100 perfusable blood vessels fully embedded in hydrogel and supported by stromal cells (fibroblasts and pericytes), allowing both luminal and interstitial flow. Using this platform, we demonstrated that stromal co-culture significantly enhances vascular barrier function, and results in an altered response to chemotherapeutics and to inflammatory stressors. This platform offers a robust and scalable approach to generating customizable blood vessel-on-a-chip models for vascular biology studies, disease modeling, and preclinical testing. Its compatibility with automation and standardized workflows positions it as a powerful tool to accelerate the adoption of microphysiological systems in ph"
     },
     {
       "id": "P08",
       "tier": "appendix",
       "theme": "血管芯片方法学",
       "title": "Biomimetic flowing vessel-on-a-chip recruiting glycocalyx features for investigating dexmedetomidine function.",
+      "title_zh": "带内皮糖萼特征的仿生流动血管芯片用于右美托咪定药效研究",
       "date": "2026-04-29",
       "journal": "Materials today. Bio",
       "authors": "Zhang Y, Lin L, Gan J, Ding X, Wang W.",
@@ -179,7 +227,11 @@
       "url": "https://doi.org/10.1016/j.mtbio.2026.103177",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "基于反蛋白石水凝胶的灌流血管芯片，带内皮糖萼特征，用于药物对糖萼降解的保护评价。",
+      "takeaway": "反蛋白石水凝胶薄膜集成微流控，构建动态灌流下的内皮糖萼药物评价模型。",
+      "highlights": [
+        "用有序多孔的反蛋白石水凝胶薄膜与微流控芯片集成，共培养内皮与平滑肌细胞，模拟体内动态流动环境。",
+        "面向内皮糖萼降解的保护研究，用于评价右美托咪定等药物的干预效果。"
+      ],
       "tags": [
         "糖萼",
         "血管芯片",
@@ -190,74 +242,63 @@
     {
       "id": "P09",
       "tier": "appendix",
-      "theme": "血管芯片方法学",
-      "title": "Automating Vascular Biology: An End-to-End Automated Workflow for High-Throughput Blood Vessel-on-a-Chip Production and Multi-Site Validation.",
-      "date": "2026-01-08",
-      "journal": "Advanced healthcare materials",
-      "authors": "Lin DSY, Mohammad Hashemi H, Asadi Jozani K, Chakravarty A, Kouthouridis S, Bonanno J, Anvari N, Rajasekar S, Zhang F, Cheng RY, Singh NK, Medina LM, Durante M, He Y, Zhang B.",
-      "doi": "10.1002/adhm.202504933",
-      "pmid": "41508397",
-      "pmcid": "PMC13015779",
-      "url": "https://doi.org/10.1002/adhm.202504933",
+      "theme": "器官芯片与心血管疾病",
+      "title": "Epicardial extracellular vesicles modulate gene expression following ischemia-reperfusion injury in heart-on-a-chip.",
+      "title_zh": "心外膜细胞外囊泡在心脏芯片缺血再灌注损伤中调控基因表达",
+      "date": "2026-05-14",
+      "journal": "Materials today. Bio",
+      "authors": "Wagner KT, Bannerman D, Wu Q, Pascual-Gil S, Fernandes I, Vargas LFJ, Yan S, Khosravi R, Okhovatian S, Abdo D, Radisic M.",
+      "doi": "10.1016/j.mtbio.2026.103236",
+      "pmid": "42220610",
+      "pmcid": "PMC13218258",
+      "url": "https://doi.org/10.1016/j.mtbio.2026.103236",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "AngioPlate384 自动化 workflow，一次生成 100+ 条可灌流血管，兼容机械臂与高通量读数。",
-      "tags": [
-        "高通量",
-        "自动化",
-        "血管芯片"
+      "takeaway": "心外膜 Biowire 芯片结合转录组，锁定心外膜 EV 中抗纤维化相关 miRNA。",
+      "highlights": [
+        "人干细胞来源心外膜细胞与功能性心肌整合，转录组显示含心外膜细胞组织中 EV 转运富集。",
+        "缺血再灌注损伤下补充心外膜 EV，下调基质重塑与成纤维细胞活化相关基因，miR-30d-5p、miR-9-5p、miR-16-5p 与 let-7 家族指向抗纤维化调控。"
       ],
-      "abstract": "There is a growing demand for automated organ-on-a-chip platforms that are compatible with off-the-shelf robotic liquid-handling systems and plate readers to improve reproducibility and scalable analysis. In this work, we present an end-to-end automated method for fabricating tubular blood vessel models at scale using a custom 384-well open-top platform (AngioPlate384), designed to support integration with liquid-handling systems and large-scale analysis. Our approach enables the generation of over 100 perfusable blood vessels fully embedded in hydrogel and supported by stromal cells (fibroblasts and pericytes), allowing both luminal and interstitial flow. Using this platform, we demonstrated that stromal co-culture significantly enhances vascular barrier function, and results in an altered response to chemotherapeutics and to inflammatory stressors. This platform offers a robust and scalable approach to generating customizable blood vessel-on-a-chip models for vascular biology studies, disease modeling, and preclinical testing. Its compatibility with automation and standardized workflows positions it as a powerful tool to accelerate the adoption of microphysiological systems in ph"
+      "tags": [
+        "心脏芯片",
+        "细胞外囊泡",
+        "缺血再灌注"
+      ],
+      "abstract": "The epicardium is an essential regulator of cardiac development, homeostasis, and injury, yet the composition and impacts of epicardial cell-secreted extracellular vesicles (EVs) remain incompletely understood. Here, we harness an epicardial Biowire platform integrating human stem cell derived epicardial cells with functional myocardium and apply transcriptomics to reveal enriched EV transport in tissues containing epicardial cells. Profiling epicardial-EVs identified key miRNAs and their conservation through stimulated epithelial-to-mesenchymal transition. Supplementation of epicardial-EVs to tissues undergoing ischemia-reperfusion injury influenced gene expression associated with reduction of extracellular matrix remodeling, fibroblast activation, and suppression of cell-ECM interactions. Correlation of EV-miRNAs with mRNA targets highlighted the role of miR-30d-5p, miR-9-5p, miR-16-5p, and the let-7 family in moderating deleterious fibrotic activation and matrix remodeling during myocardial injury in vitro."
     },
     {
       "id": "P10",
       "tier": "appendix",
       "theme": "器官芯片与心血管疾病",
-      "title": "\"Comprehensive multi-omics of age-respective plasma and matrix-bound extracellular vesicles identifies anti-fibrotic miRNAs validated on a heart-on-a-chip\".",
-      "date": "2026-01-29",
-      "journal": "Biomaterials",
-      "authors": "Ronan G, Hawthorne L, Yang J, Zhou R, Ketchum F, Kowalczyk N, Liu F, Zorlutuna P.",
-      "doi": "10.1016/j.biomaterials.2026.124031",
-      "pmid": "41621130",
-      "pmcid": "PMC13405247",
-      "url": "https://doi.org/10.1016/j.biomaterials.2026.124031",
+      "title": "A heart-on-a-chip simultaneously monitoring contractility and troponin secretion under dynamic mechanical stimulation.",
+      "title_zh": "动态力学刺激下同步监测收缩力与肌钙蛋白分泌的心脏芯片",
+      "date": "2026-07-09",
+      "journal": "Biosensors & bioelectronics",
+      "authors": "Zhang W, Wang Y, Yu J, Wang K, Xing L, Xu C, Wang L, Wang J.",
+      "doi": "10.1016/j.bios.2026.119002",
+      "pmid": "42435663",
+      "pmcid": null,
+      "url": "https://doi.org/10.1016/j.bios.2026.119002",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "比较年轻与衰老患者血浆及心脏组织基质来源细胞外囊泡，筛出抗纤维化 miRNA 并在心脏芯片上验证。",
+      "takeaway": "同片集成牵引力显微与 cTnI 传感，14 天连续监测锁定 25% 应变为损伤转折点。",
+      "highlights": [
+        "整合牵引力显微镜（TFM）与心肌肌钙蛋白 I 生物传感器，同步追踪收缩力与损伤表型。",
+        "20% 生理周期牵张使 CX43、F-actin 分别升高 1.22 与 2.03 倍；14 天监测确定 25% 应变是从成熟转向损伤的临界点。"
+      ],
       "tags": [
         "心脏芯片",
-        "细胞外囊泡",
-        "衰老"
+        "力学刺激",
+        "生物传感"
       ],
-      "abstract": "Aging is a major risk factor for cardiovascular disease, the leading cause of death worldwide, and numerous other diseases, but the mechanisms of these aging-related effects remain elusive. Recent evidence suggests that chronic changes in the microenvironment and local paracrine signaling are major drivers of these effects, but the precise effect of aging on these factors remains understudied. Here, for the first time, we directly compare extracellular vesicles obtained from young and aged patients to identify therapeutic or disease-associated agents, and directly compare vesicles isolated from heart tissue matrix (TEVs) or plasma (PEVs). While young TEVs and PEVs showed notable overlap of miRNA cargo, aged EVs differed substantially, indicating differential aging-related changes between TEVs and PEVs. TEVs overall were uniquely enriched in miRNAs which directly or indirectly demonstrate cardioprotective effects, with 45 potential therapeutic agents identified in our analysis. Both populations also showed increased predisposition to disease with aging, though through different mechanisms. Changes in PEV cargo were largely correlated with chronic systemic inflammation, while those i"
+      "abstract": "Mechanical stimulation can remodel the physiological mechanical microenvironment of cardiomyocytes and influence their maturation and injury progression. However, the dynamic process by which cardiomyocytes transition from adaptive maturation to injury remains unclear, because conventional endpoint assays cannot continuously track cellular states. Here, we developed a heart-on-a-chip platform that reconstructs physiological strain and fluidic microenvironments. The chip integrates traction force microscopy (TFM) and a cardiac troponin I (cTnI) biosensor, enabling synchronous monitoring of cardiomyocyte contractility and injury-associated phenotypes. Under physiological cyclic stretch (20% strain), the platform induced a mature cardiomyocyte phenotype, with the gap junction protein CX43 and cytoskeletal protein F-actin increasing by 1.22- and 2.03-fold, respectively. Through 14 days of dynamic mechano-chemical monitoring, we identified 25% strain as a critical turning point in cardiomyocyte mechanical responses. Below this threshold (5%-20%), mechanical stimulation promoted cellular maturation and enhanced contractile stress, whereas above this threshold (30%), it induced an injury-"
     },
     {
       "id": "P11",
       "tier": "appendix",
-      "theme": "器官芯片与心血管疾病",
-      "title": "3D stamp-integrated open-top microfluidic organ-on-a-chip for high-fidelity and functional reconstruction of vascularized microtissue models.",
-      "date": "2026-06-16",
-      "journal": "Lab on a chip",
-      "authors": "Zhou C, Wang F, Xu J, Wang A, Song H, Wei L, Fu G, Wang X.",
-      "doi": "10.1039/d6lc00096g",
-      "pmid": "42171166",
-      "pmcid": null,
-      "url": "https://doi.org/10.1039/d6lc00096g",
-      "oa": true,
-      "has_pmc": true,
-      "takeaway": "3D 印章 + open-top 微流控平台，可编程构建多种带功能血管网的微组织模型。",
-      "tags": [
-        "器官芯片",
-        "血管化",
-        "微组织"
-      ],
-      "abstract": "The limited physiological relevance of current organ-on-a-chip models often stems from an inability to integrate organ-specific tissue architectures with functional vascularization. Here, we introduce an open-top microfluidic platform that integrates phase-guide flow control with high-resolution 3D stamps to enable programmable fabrication of complex vascularized microtissues via sequential cell seeding and high-fidelity hydrogel patterning. Our approach enables the creation of three distinct vascularized models: a vascularized tumor model demonstrating enhanced doxorubicin spatial accumulation and pharmacological effects mediated by the functional vascular network; a vascularized colonic model featuring biomimetic crypt architectures that exhibited barrier dysfunction and specific inflammatory cytokine release profiles upon lipopolysaccharide challenge; and a vascularized myocardial model with aligned myocardial bundles showing anisotropic contractility and pharmacological responses. For colonic and myocardial model, a bilayered gel strategy is utilized to ensure the stability of the predefined tissue topology while simultaneously supporting the formation of self-assembly and a pe"
-    },
-    {
-      "id": "P12",
-      "tier": "appendix",
       "theme": "血管组织 dECM",
       "title": "Comparative proteomic analysis of the composition of dECM and dECM-based inks compared to native tissues.",
+      "title_zh": "dECM 与 dECM 墨水同天然组织的比较蛋白质组学分析",
       "date": "2026-08-19",
       "journal": "iScience",
       "authors": "Irastorza A, Vázquez-Aristizabal P, Zumeta-Olaskoaga L, Mateo-Abad M, Guerrero P, de la Caba K, Izeta A.",
@@ -267,7 +308,11 @@
       "url": "https://doi.org/10.1016/j.isci.2026.117260",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "对含动脉在内的六种猪组织 dECM 及墨水做比较蛋白质组学，量化加工过程对基质组构成的改变。",
+      "takeaway": "含动脉的六种组织脱细胞制墨后仍保留中位 55 种基质蛋白，显著高于非 dECM 墨水。",
+      "highlights": [
+        "对动脉、乳腺、真皮等六种猪组织分别脱细胞并制成生物墨水，用 LC-MS/MS 追踪加工前后基质组复杂度。",
+        "各组织共享核心基质组并保留组织特异成分；成品墨水检出中位 55 种基质蛋白，更接近天然组织。"
+      ],
       "tags": [
         "dECM",
         "蛋白质组",
@@ -276,10 +321,11 @@
       "abstract": "Regenerative medicine and tissue engineering approaches based on decellularized extracellular matrix (dECM) present the advantage of a relatively biomolecule-rich matrix that directs cell function in a tissue-specific manner. To evaluate compositional changes during standard ink processing, six porcine tissues (artery, breast, dermis, epidermis, muscle, and nerve) were independently decellularized and formulated into biocompatible inks, tracking matrisome complexity via comparative liquid chromatography-tandem mass spectrometry (LC-MS/MS). Results revealed a core matrisome found overlapping in all decellularized tissues, alongside tissue-specific components correlating with predicted functional definitions. Although the proportion of collagens (mostly the α1 chains of collagen type I and III) increased in the final inks, a median of 55 matrisomal proteins was detected. This complexity is far superior to non-dECM-based inks in terms of mimicking native tissues. Our results support the use of dECM-based inks and biomaterials in mimicking native tissue ECM complexity, demonstrating tissue-specific composition, which can improve future therapeutic approximations."
     },
     {
-      "id": "P13",
+      "id": "P12",
       "tier": "appendix",
       "theme": "血管组织 dECM",
       "title": "Enhanced decellularization and human bone marrow-derived mesenchymal stem cell repopulation of porcine aorta using SDF-1 and PDGF-BB for potential use as a vascular conduit: an in vitro study.",
+      "title_zh": "SDF-1 与 PDGF-BB 促进猪主动脉脱细胞基质再细胞化的体外研究",
       "date": "2026-11-02",
       "journal": "Annals of surgical treatment and research",
       "authors": "Kim HJ, Seo JH, Jeon MJ, Choi GH, Jung TW, Lee T, Park HS.",
@@ -289,13 +335,71 @@
       "url": "https://doi.org/10.4174/astr.2026.111.5.304",
       "oa": true,
       "has_pmc": true,
-      "takeaway": "猪主动脉脱细胞方案优化（Triton X-100 + SDS/DMSO）并用 SDF-1、PDGF-BB 促进骨髓 MSC 再细胞化。",
+      "takeaway": "Triton X-100 + SDS/DMSO 顺序脱细胞，配合生长因子促骨髓 MSC 黏附与血管向分化。",
+      "highlights": [
+        "猪主动脉经 Triton X-100 后接 SDS + DMSO 顺序脱细胞，兼顾细胞成分清除与 ECM 完整性保留。",
+        "用 SDF-1 与 PDGF-BB 促人骨髓间充质干细胞黏附、增殖，并评估内皮及平滑肌分化潜能，面向小口径血管移植物。"
+      ],
       "tags": [
         "dECM",
         "脱细胞",
         "血管移植物"
       ],
       "abstract": "PurposeDecellularized vascular grafts have emerged as promising alternatives to synthetic grafts, particularly for small-diameter vessels. However, effective decellularization requires a balance between sufficient removal of cellular components and preservation of extracellular matrix (ECM) integrity, while functional performance depends on successful recellularization. Achieving both remains challenging and requires protocol optimization.MethodsPorcine aortic tissue was harvested and decellularized using a sequential protocol consisting of Triton X-100 followed by sodium dodecyl sulfate (SDS) combined with dimethyl sulfoxide (DMSO). The efficiency of decellularization and ECM preservation was assessed using biochemical and histological analyses. Recellularization was evaluated in vitro using human bone marrow-derived mesenchymal stem cells (hBM-MSCs). The effects of stromal cell-derived factor-1 (SDF-1) and platelet-derived growth factor-BB (PDGF-BB) on hBM-MSC attachment and proliferation were examined, as well as their potential to differentiate into endothelial and smooth muscle lineages.ResultsThe modified DMSO-based protocol achieved greater than 99% reduction in DNA content "
+    },
+    {
+      "id": "P13",
+      "tier": "appendix",
+      "theme": "血管组织 dECM",
+      "title": "Differentiation of arterioles and capillaries in human blood vessel organoids with decellularized splenic matrix.",
+      "title_zh": "脱细胞脾基质促进人血管类器官中小动脉与毛细血管分化",
+      "date": "2026-05-22",
+      "journal": "Bioactive materials",
+      "authors": "Zheng F, Chen Y, Xue G, Xu J, Wang Z, Yang G, Liu G, Lei M, Cheng P, Hao Y, Zhou J, Cao H, Qin Z, Xu Y, Yu Z, Li G, Tan J, Gong L, Sun D, Zhu C.",
+      "doi": "10.1016/j.bioactmat.2026.05.021",
+      "pmid": "42232747",
+      "pmcid": "PMC13223969",
+      "url": "https://doi.org/10.1016/j.bioactmat.2026.05.021",
+      "oa": true,
+      "has_pmc": true,
+      "takeaway": "脾脏 dECM 温敏水凝胶替代 Matrigel，显著增强血管类器官的小动脉与毛细血管分化。",
+      "highlights": [
+        "以成分明确、无 Matrigel 免疫风险的脾脏脱细胞基质温敏水凝胶 SpGel 复合 I 型胶原培养人血管类器官。",
+        "较 Matrigel 组显著促进血管生成；单细胞测序显示内皮细胞 ITGA5、ITGB1 上调，内皮与壁细胞分化增强。"
+      ],
+      "tags": [
+        "dECM",
+        "血管类器官",
+        "血管生成"
+      ],
+      "abstract": "Vascular organoids show great promise for promoting angiogenesis post-myocardial infarction, but current organoid culture methods only form capillaries in vitro, while relying on Matrigel faces challenges due to its undefined composition and potential immune reactions, which hinder clinical translation. To address this issue, a splenic extracellular matrix-derived thermoresponsive hydrogel (SpGel) with type I collagen was developed. This matrix has defined components, avoids the immune response triggered by viruses in Matrigel, and demonstrates the ability to enhance arterioles and capillary differentiation in blood vessel organoids. The gelation time of SpGel/col-I was comparable to that of typical Matrigel/col-I matrix. Additionally, SpGel/col-I significantly boosted angiogenesis of human blood vessel organoids compared to the Matrigel/col-I group. Single-cell sequencing revealed significant upregulation of ITGA5 and ITGB1 in the endothelial cell population within the SpGel/col-I group, and the increase in endothelial and mural cell differentiation was mainly associated with the VEGF and PDGFB signaling pathways. To verify the in vivo reparative effects, SpGel/col-I with hBVOs we"
+    },
+    {
+      "id": "P14",
+      "tier": "appendix",
+      "theme": "动脉粥样硬化与血管壁芯片",
+      "title": "A Variable Cross-Section Microfluidic Channel for Simultaneous Reproduction of Low Oscillatory and Pulsatile Wall Shear Stress at the Carotid Bifurcation: A Computational Fluid Dynamics-Based Study.",
+      "title_zh": "变截面微流控通道同步复现颈动脉分叉的低振荡与脉动壁面剪切应力",
+      "date": "2025-09-30",
+      "journal": "Biosensors",
+      "authors": "Li YJ, Hou HM, Hu QF, Yuan LJ, Xue CD, Chen D, Hu XQ, Qin KR.",
+      "doi": "10.3390/bios15100648",
+      "pmid": "41149300",
+      "pmcid": "PMC12564271",
+      "url": "https://doi.org/10.3390/bios15100648",
+      "oa": true,
+      "has_pmc": true,
+      "takeaway": "CFD 设计变截面通道，同一器件复现颈动脉窦低振荡剪切与脉动剪切（计算研究）。",
+      "highlights": [
+        "用计算流体力学设计变截面微流控通道，在台阶段模拟颈动脉窦的低振荡壁面剪切应力（OWSS），同时复现脉动剪切（PWSS）。",
+        "为动脉粥样硬化好发部位的内皮力学生物学与斑块形成提供贴近体内的体外流体环境；属 CFD 建模研究。"
+      ],
+      "tags": [
+        "剪切应力",
+        "颈动脉分叉",
+        "计算流体力学"
+      ],
+      "abstract": "Pulsatile blood flow generates complex wall shear stress (WSS) patterns at the carotid bifurcation, which critically regulate endothelial function and structure. While physiological pulsatile WSS (PWSS) is essential for maintaining vascular health, low oscillatory WSS (OWSS) near the carotid sinus is closely associated with endothelial dysfunction, atherosclerotic plaque formation, and stenosis. Reproducing these hemodynamic conditions in vitro is therefore crucial for investigating endothelial mechanobiology and elucidating the pathogenesis of atherosclerosis. Although microfluidic technologies have emerged as promising platforms for simulating either pulsatile or oscillatory WSS, a system capable of simultaneously replicating both characteristic waveforms-as found in vivo at the carotid bifurcation-remains undeveloped. In this study, we designed a variable cross-section microfluidic channel using Computational Fluid Dynamics (CFD) simulations. Numerical results demonstrate that the optimized channel accurately reproduces low OWSS at a stepped section emulating the carotid sinus, alongside high PWSS in a downstream uniform section. Vortex formation induced by the step structure is"
     }
   ]
 }
