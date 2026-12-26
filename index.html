@@ -339,6 +339,11 @@ $('tabFeed').onclick=()=>switchTab('feed');
 $('tabSaved').onclick=()=>switchTab('saved');
 $('tabBoss').onclick=()=>switchTab('boss');
 ['themeSel','tierSel','q'].forEach(id=>$(id).addEventListener('input',render));
+const initTab=new URLSearchParams(location.search).get('tab');
+if(initTab==='boss'||initTab==='saved'){
+  TAB=initTab;
+  ['feed','saved','boss'].forEach(t=>$('tab'+t[0].toUpperCase()+t.slice(1)).classList.toggle('on',t===initTab));
+}
 load().catch(e=>{$('content').innerHTML='<div class="empty">加载失败：'+esc(e)+'</div>'});
 </script>
 </body>
