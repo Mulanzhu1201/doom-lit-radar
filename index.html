@@ -60,6 +60,24 @@ h2{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.45}
 .star{cursor:pointer;color:#556274;font-size:16px}
 .star.on{color:var(--gold)}
 footer{margin-top:36px;color:#69778a;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+.badge.idea{background:#2b2333;color:#d7b3ee;border-color:#5a4371}
+.badge.task{background:#2a2318;color:var(--gold2);border-color:#6d5427}
+.badge.todo{background:#2b2419;color:#e8bd6c;border-color:#6d5427}
+.badge.doing{background:#1d2836;color:#9fc0e5;border-color:#38506c}
+.badge.done{background:#1d3027;color:#89d7ad;border-color:#355e49}
+.badge.arch{background:var(--panel2);color:var(--sub);border-color:var(--line)}
+.form{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:14px}
+.formrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:9px}
+.formrow:last-child{margin-bottom:0}
+.form textarea,.form select,.form input[type=text],.form input[type=date]{flex:1;min-width:150px}
+.form textarea{min-height:68px;resize:vertical}
+.form label{color:var(--sub);font-size:12px}
+.bossitem{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:14px 16px;margin-bottom:10px}
+.bossitem.idea{border-left:3px solid #a579c9}
+.bossitem.task{border-left:3px solid var(--gold)}
+.bosstext{font-size:14.5px;color:#e4ebf3;margin:4px 0 9px;white-space:pre-wrap}
+.refline{font-size:12px;color:#9fc0e5;margin:0 0 9px}
+.refline a{color:#9fc0e5}
 </style>
 </head>
 <body>
@@ -76,6 +94,7 @@ footer{margin-top:36px;color:#69778a;font-size:12px;border-top:1px solid var(--l
 <div class="tabs">
   <button class="tab on" id="tabFeed">本期速览</button>
   <button class="tab" id="tabSaved">我的收藏 <span id="savedCount"></span></button>
+  <button class="tab" id="tabBoss">老板备忘录 <span id="bossCount"></span></button>
 </div>
 <div class="bar" id="filterBar">
   <select id="themeSel"><option value="">全部主题</option></select>
@@ -84,10 +103,11 @@ footer{margin-top:36px;color:#69778a;font-size:12px;border-top:1px solid var(--l
 </div>
 <div id="content"></div>
 <div id="savedView" style="display:none"></div>
-<footer>收藏与笔记实时保存；Doom 每周读取整理主题分布，文献由你自己从原文链接下载入库。</footer>
+<div id="bossView" style="display:none"></div>
+<footer>收藏与笔记实时保存；Doom 每周读取整理主题分布，文献由你自己从原文链接下载入库。老板安排与 Idea 仅存在云端，不写入公开仓库。</footer>
 </div>
 <script>
-let ISSUE={papers:[]}, STATE={bookmarks:[],dismissed:[],notes:{},stars:[]}, TAB='feed';
+let ISSUE={papers:[]}, STATE={bookmarks:[],dismissed:[],notes:{},stars:[]}, BOSS={items:[]}, TAB='feed', EDIT_ID='';
 const $=id=>document.getElementById(id);
 const IS_GH=location.hostname.endsWith('github.io');
 const API_BASE=IS_GH?'https://doom-lit-radar.app.workbuddy.host':'';
@@ -107,8 +127,8 @@ const byId=id=>ISSUE.papers.find(p=>p.id===id);
 const saved=()=>STATE.bookmarks.map(byId).filter(Boolean);
 async function load(){
   if(codeGate())return;
-  const [d,s]=await Promise.all([fetch(api('/api/data')).then(r=>r.json()),fetch(api('/api/state')).then(r=>r.json())]);
-  ISSUE=d; STATE=s; init();
+  const [d,s,b]=await Promise.all([fetch(api('/api/data')).then(r=>r.json()),fetch(api('/api/state')).then(r=>r.json()),fetch(api('/api/boss')).then(r=>r.json())]);
+  ISSUE=d; STATE=s; BOSS=b; init();
 }
 async function persist(){
   await fetch(api('/api/state'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(STATE)});
@@ -120,6 +140,7 @@ function init(){
   const themes=[...new Set(ISSUE.papers.map(p=>p.theme))];
   $('themeSel').innerHTML='<option value="">全部主题</option>'+themes.map(t=>'<option>'+esc(t)+'</option>').join('');
   $('savedCount').textContent='('+STATE.bookmarks.length+')';
+  $('bossCount').textContent='('+BOSS.items.length+')';
   render();
 }
 function toggle(id){
@@ -176,11 +197,12 @@ function filtered(){
   });
 }
 function render(){
+  $('bossView').style.display='none';
   if(TAB==='feed'){
     $('filterBar').style.display='flex'; $('savedView').style.display='none'; $('content').style.display='block';
     const list=filtered();
     $('content').innerHTML=list.length?list.map(p=>card(p,'feed')).join(''):'<div class="empty">没有匹配的文献</div>';
-  }else{
+  }else if(TAB==='saved'){
     $('filterBar').style.display='none'; $('content').style.display='none'; $('savedView').style.display='block';
     const list=saved().sort((a,b)=>(STATE.stars.includes(b.id)?1:0)-(STATE.stars.includes(a.id)?1:0));
     const groups={}; list.forEach(p=>{(groups[p.theme]=groups[p.theme]||[]).push(p)});
@@ -188,10 +210,134 @@ function render(){
     $('savedView').innerHTML=bars+(list.length?
       Object.keys(groups).map(g=>'<div class="grouptitle">'+esc(g)+' · '+groups[g].length+' 篇</div>'+groups[g].map(p=>card(p,'saved')).join('')).join('')
       :'<div class="empty">收藏夹还是空的。在「本期速览」点 ＋收藏，文献会沉淀到这里。</div>');
+  }else{
+    $('filterBar').style.display='none'; $('content').style.display='none'; $('savedView').style.display='none';
+    renderBoss();
   }
 }
-$('tabFeed').onclick=()=>{TAB='feed';$('tabFeed').classList.add('on');$('tabSaved').classList.remove('on');render()};
-$('tabSaved').onclick=()=>{TAB='saved';$('tabSaved').classList.add('on');$('tabFeed').classList.remove('on');render()};
+function today(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function persistBoss(){
+  return fetch(api('/api/boss'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(BOSS)}).then(()=>{
+    $('bossCount').textContent='('+BOSS.items.length+')';
+  });
+}
+function bossSkeleton(){
+  const opts=ISSUE.papers.map(p=>`<option value="${esc(p.doi||p.id)}">${esc(p.title_zh||p.title)}</option>`).join('');
+  $('bossView').innerHTML=`
+    <div class="form" id="bossForm">
+      <div class="formrow">
+        <select id="bfKind"><option value="task">老板安排</option><option value="idea">老板 Idea（看文献后产生）</option></select>
+        <select id="bfStatus"><option value="待跟进">待跟进</option><option value="进行中">进行中</option><option value="已完成">已完成</option><option value="已归档">已归档</option></select>
+        <input type="date" id="bfDate" value="${today()}">
+        <input type="text" id="bfTag" placeholder="标签，如：实验设计 / 投稿 / dECM">
+      </div>
+      <div class="formrow"><textarea id="bfText" placeholder="记下老板交代的安排，或她看某篇文献后冒出的想法…"></textarea></div>
+      <div class="formrow">
+        <select id="bfRef" style="flex:2;min-width:220px"><option value="">关联文献（可选）</option>${opts}</select>
+        <button class="btn gold" id="bfSubmit" onclick="submitBoss()">＋ 记下这条</button>
+        <button class="btn" id="bfCancel" style="display:none" onclick="cancelEdit()">取消编辑</button>
+      </div>
+    </div>
+    <div class="bar">
+      <select id="bfFilterKind"><option value="">全部类型</option><option value="task">老板安排</option><option value="idea">老板 Idea</option></select>
+      <select id="bfFilterStatus"><option value="">全部状态</option><option value="待跟进">待跟进</option><option value="进行中">进行中</option><option value="已完成">已完成</option><option value="已归档">已归档</option></select>
+      <input type="search" id="bfQ" placeholder="搜索安排、Idea、标签、关联文献…">
+    </div>
+    <div id="bossStats" class="exportbar"></div>
+    <div id="bossList"></div>`;
+  ['bfFilterKind','bfFilterStatus','bfQ'].forEach(id=>$(id).addEventListener('input',renderBossList));
+}
+function submitBoss(){
+  const text=$('bfText').value.trim();
+  if(!text){$('bfText').focus();return;}
+  const rec={id:EDIT_ID||('b'+Date.now()+Math.random().toString(36).slice(2,7)),
+    kind:$('bfKind').value,status:$('bfStatus').value,date:$('bfDate').value||today(),
+    tag:$('bfTag').value.trim(),text:text,ref:$('bfRef').value};
+  if(EDIT_ID){
+    const i=BOSS.items.findIndex(x=>x.id===EDIT_ID);
+    if(i>=0)BOSS.items[i]=rec;
+    EDIT_ID='';
+  }else{
+    BOSS.items.unshift(rec);
+  }
+  cancelEdit(false);
+  persistBoss().then(renderBossList);
+}
+function cancelEdit(clear=true){
+  EDIT_ID='';
+  if(!$('bossForm'))return;
+  if(clear){$('bfText').value='';$('bfTag').value='';$('bfRef').value='';$('bfStatus').value='待跟进';$('bfDate').value=today();}
+  $('bfSubmit').textContent='＋ 记下这条';
+  $('bfCancel').style.display='none';
+}
+function bossAct(act,enc){
+  const id=decodeURIComponent(enc), it=BOSS.items.find(x=>x.id===id);
+  if(!it)return;
+  if(act==='edit'){
+    EDIT_ID=id;$('bfKind').value=it.kind;$('bfStatus').value=it.status||'待跟进';
+    $('bfDate').value=it.date||today();$('bfTag').value=it.tag||'';$('bfText').value=it.text;
+    $('bfRef').value=it.ref||'';$('bfSubmit').textContent='保存修改';$('bfCancel').style.display='inline-flex';
+    $('bossForm').scrollIntoView({behavior:'smooth',block:'center'});$('bfText').focus();
+  }else if(act==='del'){
+    if(!confirm('删除这条记录？'))return;
+    BOSS.items=BOSS.items.filter(x=>x.id!==id);persistBoss().then(renderBossList);
+  }else{
+    it.status=act;persistBoss().then(renderBossList);
+  }
+}
+function bossCard(it){
+  const isIdea=it.kind==='idea';
+  const stCls={'待跟进':'todo','进行中':'doing','已完成':'done','已归档':'arch'}[it.status]||'todo';
+  let ref='';
+  if(it.ref){
+    const p=ISSUE.papers.find(x=>x.doi===it.ref||x.id===it.ref);
+    ref=p?`<p class="refline">关联文献：<a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title_zh||p.title)}</a></p>`
+        :`<p class="refline">关联 DOI / 编号：${esc(it.ref)}</p>`;
+  }
+  const e=encodeURIComponent(it.id);
+  const next=it.status==='待跟进'?'进行中':it.status==='进行中'?'已完成':'';
+  return `<div class="bossitem ${isIdea?'idea':'task'}">
+    <div class="top">
+      <span class="badge ${isIdea?'idea':'task'}">${isIdea?'老板 Idea':'老板安排'}</span>
+      <span class="badge ${stCls}">${esc(it.status||'待跟进')}</span>
+      <span class="badge">${esc(it.date||'')}</span>
+      ${it.tag?`<span class="badge theme">${esc(it.tag)}</span>`:''}
+    </div>
+    <div class="bosstext">${esc(it.text)}</div>
+    ${ref}
+    <div class="acts">
+      ${next?`<button class="btn" onclick="bossAct('${next}','${e}')">→ 标为${next}</button>`:''}
+      <button class="btn" onclick="bossAct('edit','${e}')">编辑</button>
+      <button class="btn dim" onclick="bossAct('del','${e}')">删除</button>
+    </div>
+  </div>`;
+}
+function renderBossList(){
+  const fk=$('bfFilterKind').value, fs=$('bfFilterStatus').value, q=$('bfQ').value.trim().toLowerCase();
+  const all=BOSS.items, open=all.filter(x=>(x.status||'待跟进')==='待跟进'||x.status==='进行中').length;
+  const ideas=all.filter(x=>x.kind==='idea').length;
+  $('bossStats').innerHTML=`共 ${all.length} 条 · 待跟进/进行中 ${open} 条 · Idea ${ideas} 条 · 记录后可直接跟 Doom 说「按老板 idea 找文献」`;
+  const order={'待跟进':0,'进行中':1,'已完成':2,'已归档':3};
+  const list=all.filter(x=>{
+    if(fk&&x.kind!==fk)return false;
+    if(fs&&(x.status||'待跟进')!==fs)return false;
+    if(q&&![x.text,x.tag,x.ref,x.date].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  }).sort((a,b)=>((order[a.status]??9)-(order[b.status]??9))||String(b.date||'').localeCompare(String(a.date||'')));
+  $('bossList').innerHTML=list.length?list.map(bossCard).join(''):'<div class="empty">'+(all.length?'没有匹配的记录':'还没有记录。老板交代了什么、或看文献后冒出什么想法，随手记在这里。')+'</div>';
+}
+function renderBoss(){
+  if(!$('bossForm'))bossSkeleton();
+  renderBossList();
+}
+function switchTab(name){
+  TAB=name;
+  ['feed','saved','boss'].forEach(t=>$('tab'+t[0].toUpperCase()+t.slice(1)).classList.toggle('on',t===name));
+  render();
+}
+$('tabFeed').onclick=()=>switchTab('feed');
+$('tabSaved').onclick=()=>switchTab('saved');
+$('tabBoss').onclick=()=>switchTab('boss');
 ['themeSel','tierSel','q'].forEach(id=>$(id).addEventListener('input',render));
 load().catch(e=>{$('content').innerHTML='<div class="empty">加载失败：'+esc(e)+'</div>'});
 </script>
