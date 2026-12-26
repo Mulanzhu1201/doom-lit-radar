@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doom · 文献雷达</title>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<style>
+:root{--bg:#0e1116;--panel:#161b23;--panel2:#1c232d;--line:#2b3543;--txt:#e8edf4;--sub:#98a6b8;--gold:#d9a441;--gold2:#f0c775;--green:#5fb88a;--red:#c96d6d}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.6 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+header{border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:22px}
+.brand{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.brand h1{margin:0;font-size:23px;letter-spacing:.5px}
+.sigil{width:34px;height:34px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:700;font-size:14px}
+.issue{color:var(--gold);font-size:13px;border:1px solid #5e4924;background:#2a2318;padding:2px 9px;border-radius:99px}
+.sub{color:var(--sub);font-size:13px;margin-top:8px}
+.tabs{display:flex;gap:8px;margin:18px 0 14px}
+.tab{background:transparent;border:1px solid var(--line);color:var(--sub);padding:7px 16px;border-radius:8px;cursor:pointer;font-size:14px}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#141414;font-weight:600}
+.bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+input,select,textarea{background:var(--panel2);border:1px solid var(--line);color:var(--txt);border-radius:7px;padding:7px 10px;font:inherit;font-size:13px}
+input:focus,textarea:focus{outline:1px solid var(--gold)}
+input[type=search]{flex:1;min-width:180px}
+.btn{border:1px solid var(--line);background:var(--panel2);color:var(--txt);padding:6px 12px;border-radius:7px;cursor:pointer;font-size:13px;text-decoration:none;display:inline-flex;align-items:center;gap:5px}
+.btn:hover{border-color:var(--gold)}
+.btn.save{background:#2a352e;border-color:#3d6b52;color:#9fe0bd}
+.btn.saved{background:#1e2a24;border-color:var(--green);color:var(--green)}
+.btn.dim{color:var(--sub)}
+.btn.gold{border-color:var(--gold);color:var(--gold2)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:11px;padding:16px 18px;margin-bottom:12px}
+.card.deep{border-left:3px solid var(--gold)}
+.card.brief{border-left:3px solid #6d8fb8}
+.card.savedcard{border-left:3px solid var(--green)}
+.top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.badge{font-size:11px;padding:2px 8px;border-radius:5px;background:var(--panel2);color:var(--sub);border:1px solid var(--line)}
+.badge.deep{background:#332916;color:var(--gold2);border-color:#6d5427}
+.badge.brief{background:#1d2836;color:#9fc0e5;border-color:#38506c}
+.badge.oa{background:#1d3027;color:#89d7ad;border-color:#355e49}
+.badge.theme{background:#25212e;color:#c3b2dd;border-color:#443b55}
+h2{margin:0 0 10px;font-size:16px;font-weight:600;line-height:1.45}
+.card h2 a{color:var(--txt);text-decoration:none}
+.card h2 a:hover{color:var(--gold2)}
+.en{color:var(--sub);font-size:12.5px;margin:2px 0 9px}
+.take{color:#d6e0ec;margin:0 0 10px}
+.meta{color:var(--sub);font-size:12px;margin-bottom:11px}
+.acts{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tags{margin-left:auto;display:flex;gap:5px;flex-wrap:wrap}
+.tag{font-size:11px;color:#8fa1b8}
+.abstract{margin-top:12px;padding:12px;background:#11161d;border:1px solid var(--line);border-radius:7px;color:var(--sub);font-size:12.5px;line-height:1.65;display:none}
+.abstract.open{display:block}
+.note{width:100%;margin-top:10px;min-height:46px;resize:vertical}
+.grouptitle{font-size:13px;color:var(--gold2);letter-spacing:1px;margin:22px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.empty{color:var(--sub);padding:40px 10px;text-align:center;border:1px dashed var(--line);border-radius:10px}
+.exportbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.star{cursor:pointer;color:#556274;font-size:16px}
+.star.on{color:var(--gold)}
+footer{margin-top:36px;color:#69778a;font-size:12px;border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="brand"><div class="sigil">D</div><h1>Doom · 文献雷达</h1><span class="issue" id="issueNo"></span></div>
+  <div class="sub" id="kwLine"></div>
+</header>
+<div class="bar" id="codeGate" style="display:none;background:#2a2318;border:1px solid #6d5427;padding:10px 12px">
+  <span style="color:var(--gold2)">首次打开需填一次访问码</span>
+  <input id="codeInput" placeholder="分享链接中 sharecode= 后面的字符串" style="flex:1;min-width:180px">
+  <button class="btn gold" onclick="saveCode()">保存并加载</button>
+</div>
+<div class="tabs">
+  <button class="tab on" id="tabFeed">本期速览</button>
+  <button class="tab" id="tabSaved">我的收藏 <span id="savedCount"></span></button>
+</div>
+<div class="bar" id="filterBar">
+  <select id="themeSel"><option value="">全部主题</option></select>
+  <select id="tierSel"><option value="">全部层级</option><option value="deep">深读</option><option value="brief">速览</option><option value="appendix">附录</option></select>
+  <input type="search" id="q" placeholder="搜索标题、期刊、标签、中文看点…">
+</div>
+<div id="content"></div>
+<div id="savedView" style="display:none"></div>
+<footer>收藏与笔记实时保存；Doom 每周读取整理主题分布，文献由你自己从原文链接下载入库。</footer>
+</div>
+<script>
+let ISSUE={papers:[]}, STATE={bookmarks:[],dismissed:[],notes:{},stars:[]}, TAB='feed';
+const $=id=>document.getElementById(id);
+const IS_GH=location.hostname.endsWith('github.io');
+const API_BASE=IS_GH?'https://doom-lit-radar.app.workbuddy.host':'';
+let SHARE=new URLSearchParams(location.search).get('sharecode')||(IS_GH?(localStorage.getItem('doom_sharecode')||''):'');
+if(IS_GH&&SHARE)localStorage.setItem('doom_sharecode',SHARE);
+const api=p=>API_BASE+p+(SHARE?(p.includes('?')?'&':'?')+'sharecode='+encodeURIComponent(SHARE):'');
+function codeGate(){
+  if(!IS_GH||SHARE){$('codeGate').style.display='none';return false;}
+  $('codeGate').style.display='block';return true;
+}
+function saveCode(){
+  const v=$('codeInput').value.trim();if(!v)return;
+  localStorage.setItem('doom_sharecode',v);SHARE=v;load();
+}
+const esc=s=>String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byId=id=>ISSUE.papers.find(p=>p.id===id);
+const saved=()=>STATE.bookmarks.map(byId).filter(Boolean);
+async function load(){
+  if(codeGate())return;
+  const [d,s]=await Promise.all([fetch(api('/api/data')).then(r=>r.json()),fetch(api('/api/state')).then(r=>r.json())]);
+  ISSUE=d; STATE=s; init();
+}
+async function persist(){
+  await fetch(api('/api/state'),{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(STATE)});
+  $('savedCount').textContent='('+STATE.bookmarks.length+')';
+}
+function init(){
+  $('issueNo').textContent='第 '+ISSUE.issue_no+' 期 · '+ISSUE.generated;
+  $('kwLine').textContent='关注方向：'+ISSUE.keywords.join(' / ');
+  const themes=[...new Set(ISSUE.papers.map(p=>p.theme))];
+  $('themeSel').innerHTML='<option value="">全部主题</option>'+themes.map(t=>'<option>'+esc(t)+'</option>').join('');
+  $('savedCount').textContent='('+STATE.bookmarks.length+')';
+  render();
+}
+function toggle(id){
+  if(STATE.bookmarks.includes(id)){STATE.bookmarks=STATE.bookmarks.filter(x=>x!==id);}
+  else{STATE.bookmarks.push(id);STATE.dismissed=STATE.dismissed.filter(x=>x!==id);}
+  persist().then(render);
+}
+function dismiss(id){
+  if(STATE.dismissed.includes(id)){STATE.dismissed=STATE.dismissed.filter(x=>x!==id);}
+  else{STATE.dismissed.push(id);STATE.bookmarks=STATE.bookmarks.filter(x=>x!==id);}
+  persist().then(render);
+}
+function star(id){
+  if(STATE.stars.includes(id))STATE.stars=STATE.stars.filter(x=>x!==id);else STATE.stars.push(id);
+  persist().then(render);
+}
+function setNote(id,v){STATE.notes[id]=v;persist();}
+function card(p,mode){
+  const isSaved=STATE.bookmarks.includes(p.id), isDim=STATE.dismissed.includes(p.id);
+  const tierName={deep:'本期深读',brief:'速览',appendix:'附录'}[p.tier]||'文献';
+  return `<div class="card ${mode==='saved'?'savedcard':p.tier}" style="${isDim?'opacity:.5':''}">
+    <div class="top">
+      <span class="badge ${p.tier==='deep'?'deep':p.tier==='brief'?'brief':''}">${tierName}</span>
+      <span class="badge theme">${esc(p.theme)}</span>
+      ${p.oa?'<span class="badge oa">开放获取</span>':''}
+      ${p.has_pmc?'<span class="badge oa">PMC 全文</span>':''}
+      <span class="badge">${esc(p.date||'')}</span>
+    </div>
+    <h2><a href="${esc(p.url)}" target="_blank" rel="noopener">${esc(p.title)}</a></h2>
+    <div class="en">${esc(p.journal)}${p.doi?' · DOI: '+esc(p.doi):''}</div>
+    <p class="take">${esc(p.takeaway)}</p>
+    <div class="meta">${esc((p.authors||'').slice(0,110))}</div>
+    <div class="acts">
+      ${mode==='saved'?`<span class="star ${STATE.stars.includes(p.id)?'on':''}" onclick="star('${p.id}')" title="标为重点">★</span>`:''}
+      <button class="btn ${isSaved?'saved':'save'}" onclick="toggle('${p.id}')">${isSaved?'✓ 已收藏':'＋ 收藏'}</button>
+      ${mode==='feed'?`<button class="btn dim" onclick="dismiss('${p.id}')">${isDim?'撤销略过':'略过'}</button>`:''}
+      <a class="btn" href="${esc(p.url)}" target="_blank" rel="noopener">原文 ↗</a>
+      ${p.pmcid?`<a class="btn" href="https://pmc.ncbi.nlm.nih.gov/articles/${esc(p.pmcid)}/" target="_blank" rel="noopener">PMC 全文 ↗</a>`:''}
+      <button class="btn" onclick="this.nextElementSibling.classList.toggle('open')">摘要</button>
+      <div class="abstract">${esc(p.abstract||'（暂无摘要）')}</div>
+      <span class="tags">${(p.tags||[]).map(t=>'<span class="tag">#'+esc(t)+'</span>').join('')}</span>
+    </div>
+    ${mode==='saved'?`<textarea class="note" placeholder="记一句想法 / 与课题的关系…" oninput="setNote('${p.id}',this.value)">${esc(STATE.notes[p.id]||'')}</textarea>`:''}
+  </div>`;
+}
+function filtered(){
+  const th=$('themeSel').value, tier=$('tierSel').value, q=$('q').value.trim().toLowerCase();
+  return ISSUE.papers.filter(p=>{
+    if(th&&p.theme!==th)return false;
+    if(tier&&p.tier!==tier)return false;
+    if(q&&! [p.title,p.journal,p.takeaway,p.tags.join(' '),p.abstract,p.doi].join(' ').toLowerCase().includes(q))return false;
+    return true;
+  });
+}
+function render(){
+  if(TAB==='feed'){
+    $('filterBar').style.display='flex'; $('savedView').style.display='none'; $('content').style.display='block';
+    const list=filtered();
+    $('content').innerHTML=list.length?list.map(p=>card(p,'feed')).join(''):'<div class="empty">没有匹配的文献</div>';
+  }else{
+    $('filterBar').style.display='none'; $('content').style.display='none'; $('savedView').style.display='block';
+    const list=saved().sort((a,b)=>(STATE.stars.includes(b.id)?1:0)-(STATE.stars.includes(a.id)?1:0));
+    const groups={}; list.forEach(p=>{(groups[p.theme]=groups[p.theme]||[]).push(p)});
+    const bars=`<div class="exportbar">已收藏 ${list.length} 篇 · 按主题归类，点原文链接自行下载入库</div>`;
+    $('savedView').innerHTML=bars+(list.length?
+      Object.keys(groups).map(g=>'<div class="grouptitle">'+esc(g)+' · '+groups[g].length+' 篇</div>'+groups[g].map(p=>card(p,'saved')).join('')).join('')
+      :'<div class="empty">收藏夹还是空的。在「本期速览」点 ＋收藏，文献会沉淀到这里。</div>');
+  }
+}
+$('tabFeed').onclick=()=>{TAB='feed';$('tabFeed').classList.add('on');$('tabSaved').classList.remove('on');render()};
+$('tabSaved').onclick=()=>{TAB='saved';$('tabSaved').classList.add('on');$('tabFeed').classList.remove('on');render()};
+['themeSel','tierSel','q'].forEach(id=>$(id).addEventListener('input',render));
+load().catch(e=>{$('content').innerHTML='<div class="empty">加载失败：'+esc(e)+'</div>'});
+</script>
+</body>
+</html>
