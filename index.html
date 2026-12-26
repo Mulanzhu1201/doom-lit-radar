@@ -316,7 +316,7 @@ function renderBossList(){
   const fk=$('bfFilterKind').value, fs=$('bfFilterStatus').value, q=$('bfQ').value.trim().toLowerCase();
   const all=BOSS.items, open=all.filter(x=>(x.status||'待跟进')==='待跟进'||x.status==='进行中').length;
   const ideas=all.filter(x=>x.kind==='idea').length;
-  $('bossStats').innerHTML=`共 ${all.length} 条 · 待跟进/进行中 ${open} 条 · Idea ${ideas} 条 · 记录后可直接跟 Doom 说「按老板 idea 找文献」`;
+  $('bossStats').innerHTML=`共 ${all.length} 条 · 待跟进/进行中 ${open} 条 · Idea ${ideas} 条 · 仅作记录与待办提醒，不参与文献筛选`;
   const order={'待跟进':0,'进行中':1,'已完成':2,'已归档':3};
   const list=all.filter(x=>{
     if(fk&&x.kind!==fk)return false;
